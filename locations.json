@@ -39,6 +39,10 @@
     "lat": 31.19918,
     "lng": 29.89517
   },
+  "Aliso Viejo, California": {
+    "lat": 33.57614,
+    "lng": -117.72581
+  },
   "Amarillo, Texas": {
     "lat": 35.20729,
     "lng": -101.83712
@@ -107,6 +111,10 @@
     "lat": 35.02713,
     "lng": -111.01838
   },
+  "Barstow, California": {
+    "lat": 34.89862,
+    "lng": -117.02443
+  },
   "Bayfield, Wisconsin": {
     "lat": 46.47102,
     "lng": -91.19832
@@ -174,6 +182,10 @@
   "Calangute Beach, Goa": {
     "lat": 15.54249,
     "lng": 73.75556
+  },
+  "Calico, California": {
+    "lat": 34.94889,
+    "lng": -116.86417
   },
   "Cancun, Quintana Roo": {
     "lat": 21.15275,
@@ -294,6 +306,10 @@
   "Cuba, Missouri": {
     "lat": 38.06302,
     "lng": -91.40325
+  },
+  "Cucamonga, California": {
+    "lat": 34.0992,
+    "lng": -117.60221
   },
   "Custer State Park, South Dakota": {
     "lat": 43.74298,
@@ -431,6 +447,10 @@
     "lat": 35.17894,
     "lng": -103.0424
   },
+  "Golden Valley, Arizona": {
+    "lat": 35.22167,
+    "lng": -114.21755
+  },
   "Gooseberry Falls, Minnesota": {
     "lat": 47.14512,
     "lng": -91.47476
@@ -438,10 +458,6 @@
   "Goosenecks State Park": {
     "lat": 37.17402,
     "lng": -109.92679
-  },
-  "Grand Canyon National Park": {
-    "lat": 36.30785,
-    "lng": -112.2929
   },
   "Grand Canyon National Park, Arizona": {
     "lat": 36.30785,
@@ -575,6 +591,10 @@
     "lat": 24.55483,
     "lng": -81.80207
   },
+  "Kingman, Arizona": {
+    "lat": 35.18959,
+    "lng": -114.0533
+  },
   "Kingston, Kitsap County, Washington": {
     "lat": 47.79871,
     "lng": -122.49819
@@ -663,9 +683,17 @@
     "lat": 37.01553,
     "lng": -111.53803
   },
+  "Los Angeles, California": {
+    "lat": 34.05369,
+    "lng": -118.24277
+  },
   "Louisville, Kentucky": {
     "lat": 38.25424,
     "lng": -85.75941
+  },
+  "Ludlow, California": {
+    "lat": 34.72182,
+    "lng": -116.16196
   },
   "Luxor, Luxor Governorate": {
     "lat": 25.7021,
@@ -883,6 +911,10 @@
     "lat": 40.71273,
     "lng": -74.00602
   },
+  "Newberry Springs, California": {
+    "lat": 34.87219,
+    "lng": -116.65335
+  },
   "Niagara Falls, Canada": {
     "lat": 43.10656,
     "lng": -79.0639
@@ -902,6 +934,10 @@
   "North Cascades National Park": {
     "lat": 48.80835,
     "lng": -121.40622
+  },
+  "Oatman, Arizona": {
+    "lat": 35.02639,
+    "lng": -114.38357
   },
   "Odell, Illinois": {
     "lat": 41.00364,
@@ -926,6 +962,10 @@
   "Orlando, Florida": {
     "lat": 28.54212,
     "lng": -81.37905
+  },
+  "Oro Grande, California": {
+    "lat": 34.59888,
+    "lng": -117.33421
   },
   "Page, Arizona": {
     "lat": 36.91483,
@@ -1047,6 +1087,10 @@
     "lat": 40.75962,
     "lng": -111.8868
   },
+  "San Bernardino, California": {
+    "lat": 34.10834,
+    "lng": -117.28977
+  },
   "San Francisco, California": {
     "lat": 37.78794,
     "lng": -122.40752
@@ -1082,6 +1126,10 @@
   "Sedona, Arizona": {
     "lat": 34.86886,
     "lng": -111.76144
+  },
+  "Seligman, Arizona": {
+    "lat": 35.32543,
+    "lng": -112.85082
   },
   "Seneca Rocks, West Virginia": {
     "lat": 38.83471,
@@ -1271,6 +1319,10 @@
     "lat": 44.59907,
     "lng": -72.50026
   },
+  "Victorville, California": {
+    "lat": 34.53611,
+    "lng": -117.29116
+  },
   "Virginia, United States": {
     "lat": 37.12322,
     "lng": -78.49277
@@ -1302,6 +1354,10 @@
   "White Mesa, Utah": {
     "lat": 37.46072,
     "lng": -109.46107
+  },
+  "Williams, Arizona": {
+    "lat": 35.25085,
+    "lng": -112.18729
   },
   "Wind Cave National Park, South Dakota": {
     "lat": 43.57887,

@@ -1400,21 +1400,138 @@
       "location": "Alabama"
     },
     {
-      "id": "arizona-arizona",
+      "id": "arizona-us-89",
       "country": "United States",
       "region": "Arizona",
       "area": "Arizona",
-      "type": "sight",
-      "name": "Arizona",
+      "type": "drive",
+      "name": "US-89",
       "location": "Arizona"
     },
     {
-      "id": "arizona-grand-canyon-national-park",
+      "id": "arizona-us-180-east",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Arizona",
+      "type": "drive",
+      "name": "US-180 East",
+      "location": "Arizona"
+    },
+    {
+      "id": "arizona-sitgreaves-pass",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Arizona",
+      "type": "drive",
+      "name": "Sitgreaves Pass",
+      "location": "Arizona"
+    },
+    {
+      "id": "arizona-grand-canyon-national-park-desert-view-watchtower",
       "country": "United States",
       "region": "Arizona",
       "area": "Grand Canyon National Park",
       "type": "sight",
-      "name": "Grand Canyon National Park",
+      "name": "Desert View Watchtower",
+      "location": "Grand Canyon National Park, Arizona"
+    },
+    {
+      "id": "arizona-grand-canyon-national-park-moran-point",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Grand Canyon National Park",
+      "type": "sight",
+      "name": "Moran Point",
+      "location": "Grand Canyon National Park, Arizona"
+    },
+    {
+      "id": "arizona-grand-canyon-national-park-grandview-point",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Grand Canyon National Park",
+      "type": "sight",
+      "name": "Grandview Point",
+      "location": "Grand Canyon National Park, Arizona"
+    },
+    {
+      "id": "arizona-grand-canyon-national-park-duck-on-a-rock-viewpoint",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Grand Canyon National Park",
+      "type": "sight",
+      "name": "Duck on a Rock Viewpoint",
+      "location": "Grand Canyon National Park, Arizona"
+    },
+    {
+      "id": "arizona-grand-canyon-national-park-mather-point",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Grand Canyon National Park",
+      "type": "sight",
+      "name": "Mather Point",
+      "location": "Grand Canyon National Park, Arizona"
+    },
+    {
+      "id": "arizona-grand-canyon-national-park-yavapai-geology-museum",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Grand Canyon National Park",
+      "type": "sight",
+      "name": "Yavapai Geology Museum",
+      "location": "Grand Canyon National Park, Arizona"
+    },
+    {
+      "id": "arizona-grand-canyon-national-park-hopi-point",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Grand Canyon National Park",
+      "type": "sight",
+      "name": "Hopi Point",
+      "location": "Grand Canyon National Park, Arizona"
+    },
+    {
+      "id": "arizona-grand-canyon-national-park-mohave-point",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Grand Canyon National Park",
+      "type": "sight",
+      "name": "Mohave Point",
+      "location": "Grand Canyon National Park, Arizona"
+    },
+    {
+      "id": "arizona-grand-canyon-national-park-great-mohave-wall-viewpoint",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Grand Canyon National Park",
+      "type": "sight",
+      "name": "Great Mohave Wall Viewpoint",
+      "location": "Grand Canyon National Park, Arizona"
+    },
+    {
+      "id": "arizona-grand-canyon-national-park-the-abyss",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Grand Canyon National Park",
+      "type": "sight",
+      "name": "The Abyss",
+      "location": "Grand Canyon National Park, Arizona"
+    },
+    {
+      "id": "arizona-grand-canyon-national-park-pima-point",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Grand Canyon National Park",
+      "type": "sight",
+      "name": "Pima Point",
+      "location": "Grand Canyon National Park, Arizona"
+    },
+    {
+      "id": "arizona-grand-canyon-national-park-hermit-s-rest",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Grand Canyon National Park",
+      "type": "sight",
+      "name": "Hermit's Rest",
       "location": "Grand Canyon National Park, Arizona"
     },
     {
@@ -1603,6 +1720,18 @@
       "location": "Page, Arizona"
     },
     {
+      "id": "arizona-page-balloon-regatta",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Page",
+      "type": "event",
+      "name": "Balloon Regatta",
+      "location": "Page, Arizona",
+      "notes": [
+        "Hot air balloon festival that happens during the first full weekend of November"
+      ]
+    },
+    {
       "id": "arizona-canyon-de-chelly-national-monument-tunnel-overlook",
       "country": "United States",
       "region": "Arizona",
@@ -1718,6 +1847,108 @@
       "type": "sight",
       "name": "Wupatki National Monument",
       "location": "Wupatki National Monument, Arizona"
+    },
+    {
+      "id": "arizona-williams-pete-s-route-66-gas-station-museum",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Williams",
+      "type": "sight",
+      "name": "Pete's Route 66 Gas Station Museum",
+      "location": "Williams, Arizona"
+    },
+    {
+      "id": "arizona-williams-route-66-museum-and-gift-shop",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Williams",
+      "type": "sight",
+      "name": "Route 66 Museum And Gift Shop",
+      "location": "Williams, Arizona"
+    },
+    {
+      "id": "arizona-seligman-delgadillo-s-snow-cap",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Seligman",
+      "type": "food",
+      "name": "Delgadillo's Snow Cap",
+      "location": "Seligman, Arizona"
+    },
+    {
+      "id": "arizona-seligman-angel-vilma-delgadillo-s-original-route-66-gift-shop",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Seligman",
+      "type": "sight",
+      "name": "Angel & Vilma Delgadillo's Original Route 66 Gift Shop",
+      "location": "Seligman, Arizona"
+    },
+    {
+      "id": "arizona-seligman-classic-cars-at-octane-art-on-route-66",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Seligman",
+      "type": "sight",
+      "name": "Classic Cars at Octane Art on Route 66",
+      "location": "Seligman, Arizona"
+    },
+    {
+      "id": "arizona-seligman-real-life-inspiration-for-radiator-springs-in-the-cars-movie-when-interstate-40-bypassed-the-town-angel-delgadillo-a-founding-member-of-the-historic-route-66-association-of-arizona-established-in-1987-campaigned-to-have-historic-route-66-signage-installed-along-the-former-us-highway",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Seligman",
+      "type": "note",
+      "name": "Real life inspiration for Radiator Springs in the Cars movie. When Interstate 40 bypassed the town, Angel Delgadillo, a founding member of the Historic Route 66 Association of Arizona (established in 1987), campaigned to have \"Historic Route 66\" signage installed along the former US highway.",
+      "location": ""
+    },
+    {
+      "id": "arizona-kingman-antares-point-visitor-center-and-gift-shop-route-66",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Kingman",
+      "type": "sight",
+      "name": "Antares Point Visitor Center and Gift Shop - Route 66",
+      "location": "Kingman, Arizona"
+    },
+    {
+      "id": "arizona-kingman-powerhouse-visitor-center",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Kingman",
+      "type": "sight",
+      "name": "Powerhouse Visitor Center",
+      "location": "Kingman, Arizona"
+    },
+    {
+      "id": "arizona-oatman",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Oatman",
+      "type": "sight",
+      "name": "Oatman",
+      "location": "Oatman, Arizona",
+      "notes": [
+        "Old timey looking town with burros roaming around, back from the town's gold rush era. Has a great vibe and is in the middle of a mountain pass."
+      ]
+    },
+    {
+      "id": "arizona-golden-valley-murals-and-memorial",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Golden Valley",
+      "type": "sight",
+      "name": "Murals And Memorial",
+      "location": "Golden Valley, Arizona"
+    },
+    {
+      "id": "arizona-golden-valley-cool-springs-station",
+      "country": "United States",
+      "region": "Arizona",
+      "area": "Golden Valley",
+      "type": "sight",
+      "name": "Cool Springs Station",
+      "location": "Golden Valley, Arizona"
     },
     {
       "id": "arizona-phoenix",
@@ -2102,6 +2333,209 @@
       "type": "sight",
       "name": "San Jose",
       "location": "San Jose, California"
+    },
+    {
+      "id": "california-amboy-roy-s-motel-cafe",
+      "country": "United States",
+      "region": "California",
+      "area": "Amboy",
+      "type": "stay",
+      "name": "Roy's Motel & Cafe",
+      "location": "Amboy, California"
+    },
+    {
+      "id": "california-amboy-amboy-crater",
+      "country": "United States",
+      "region": "California",
+      "area": "Amboy",
+      "type": "sight",
+      "name": "Amboy Crater",
+      "location": "Amboy, California"
+    },
+    {
+      "id": "california-ludlow-ludlow-cafe",
+      "country": "United States",
+      "region": "California",
+      "area": "Ludlow",
+      "type": "food",
+      "name": "Ludlow Cafe",
+      "location": "Ludlow, California"
+    },
+    {
+      "id": "california-newberry-springs-bagdad-cafe",
+      "country": "United States",
+      "region": "California",
+      "area": "Newberry Springs",
+      "type": "food",
+      "name": "Bagdad Cafe",
+      "location": "Newberry Springs, California"
+    },
+    {
+      "id": "california-barstow-dinapoli-s-firehouse",
+      "country": "United States",
+      "region": "California",
+      "area": "Barstow",
+      "type": "food",
+      "name": "DiNapoli's Firehouse",
+      "location": "Barstow, California",
+      "items": [
+        {
+          "name": "Alfredo Pizza",
+          "verdict": "It's Aight"
+        }
+      ]
+    },
+    {
+      "id": "california-barstow-harvey-house",
+      "country": "United States",
+      "region": "California",
+      "area": "Barstow",
+      "type": "sight",
+      "name": "Harvey House",
+      "location": "Barstow, California"
+    },
+    {
+      "id": "california-calico",
+      "country": "United States",
+      "region": "California",
+      "area": "Calico",
+      "type": "sight",
+      "name": "Calico",
+      "location": "Calico, California",
+      "notes": [
+        "Ghost town attraction"
+      ]
+    },
+    {
+      "id": "california-oro-grande-elmer-s-bottle-tree-ranch",
+      "country": "United States",
+      "region": "California",
+      "area": "Oro Grande",
+      "type": "sight",
+      "name": "Elmer's Bottle Tree Ranch",
+      "location": "Oro Grande, California"
+    },
+    {
+      "id": "california-victorville-california-route-66-museum",
+      "country": "United States",
+      "region": "California",
+      "area": "Victorville",
+      "type": "sight",
+      "name": "California Route 66 Museum",
+      "location": "Victorville, California"
+    },
+    {
+      "id": "california-san-bernardino-historic-original-mcdonald-s-museum",
+      "country": "United States",
+      "region": "California",
+      "area": "San Bernardino",
+      "type": "sight",
+      "name": "Historic Original McDonald's Museum",
+      "location": "San Bernardino, California"
+    },
+    {
+      "id": "california-cucamonga-cucamonga-service-station",
+      "country": "United States",
+      "region": "California",
+      "area": "Cucamonga",
+      "type": "sight",
+      "name": "Cucamonga Service Station",
+      "location": "Cucamonga, California"
+    },
+    {
+      "id": "california-los-angeles-griffith-observatory",
+      "country": "United States",
+      "region": "California",
+      "area": "Los Angeles",
+      "type": "sight",
+      "name": "Griffith Observatory",
+      "location": "Los Angeles, California"
+    },
+    {
+      "id": "california-los-angeles-santa-monica-pier",
+      "country": "United States",
+      "region": "California",
+      "area": "Los Angeles",
+      "type": "sight",
+      "name": "Santa Monica Pier",
+      "location": "Los Angeles, California"
+    },
+    {
+      "id": "california-los-angeles-santa-monica-beach",
+      "country": "United States",
+      "region": "California",
+      "area": "Los Angeles",
+      "type": "sight",
+      "name": "Santa Monica Beach",
+      "location": "Los Angeles, California"
+    },
+    {
+      "id": "california-aliso-viejo-vox-kitchen",
+      "country": "United States",
+      "region": "California",
+      "area": "Aliso Viejo",
+      "type": "food",
+      "name": "Vox Kitchen",
+      "location": "Aliso Viejo, California",
+      "items": [
+        {
+          "name": "Chicken Thigh Saltado Fries",
+          "verdict": "Lit"
+        }
+      ]
+    },
+    {
+      "id": "california-aliso-viejo-coco-curry",
+      "country": "United States",
+      "region": "California",
+      "area": "Aliso Viejo",
+      "type": "food",
+      "name": "Coco Curry",
+      "location": "Aliso Viejo, California",
+      "items": [
+        {
+          "name": "Curry Chicken Cutlet",
+          "verdict": "Lit"
+        }
+      ]
+    },
+    {
+      "id": "california-aliso-viejo-fennel-kitchen",
+      "country": "United States",
+      "region": "California",
+      "area": "Aliso Viejo",
+      "type": "food",
+      "name": "Fennel Kitchen",
+      "location": "Aliso Viejo, California",
+      "items": [
+        {
+          "name": "Chicken Kabob",
+          "verdict": "Not Bad"
+        }
+      ]
+    },
+    {
+      "id": "california-aliso-viejo-manaao",
+      "country": "United States",
+      "region": "California",
+      "area": "Aliso Viejo",
+      "type": "food",
+      "name": "Manaao",
+      "location": "Aliso Viejo, California",
+      "items": [
+        {
+          "name": "Panang Curry",
+          "verdict": "Pretty Good"
+        },
+        {
+          "name": "Thai Hainan Fried Chicken",
+          "verdict": "Not Bad"
+        },
+        {
+          "name": "Chu Chee Curry with Fried Catfish",
+          "verdict": "Pretty Good"
+        }
+      ]
     },
     {
       "id": "colorado-pikes-peak",

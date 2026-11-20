@@ -56,7 +56,24 @@ regions:
 - region: Arizona
   areas:
   - area: Arizona
+    places:
+    - drive: US-89
+    - drive: US-180 East
+    - drive: Sitgreaves Pass
   - area: Grand Canyon National Park
+    places:
+    - place: Desert View Watchtower
+    - place: Moran Point
+    - place: Grandview Point
+    - place: Duck on a Rock Viewpoint
+    - place: Mather Point
+    - place: Yavapai Geology Museum
+    - place: Hopi Point
+    - place: Mohave Point
+    - place: Great Mohave Wall Viewpoint
+    - place: The Abyss
+    - place: Pima Point
+    - place: Hermit's Rest
   - area: Sedona
     places:
     - place: Chapel of the Holy Cross
@@ -92,6 +109,9 @@ regions:
     - place: Glen Canyon Dam Overlook
     - place: Biidi The Arch
     - place: Horseshoe Bend
+    - event: Balloon Regatta
+      notes:
+      - Hot air balloon festival that happens during the first full weekend of November
   - area: Canyon de Chelly National Monument
     places:
     - place: Tunnel Overlook
@@ -117,6 +137,32 @@ regions:
     places:
     - trail: Lava Flow Trail
   - area: Wupatki National Monument
+  - area: Williams
+    places:
+    - place: Pete's Route 66 Gas Station Museum
+    - place: Route 66 Museum And Gift Shop
+  - area: Seligman
+    notes:
+    - 'Real life inspiration for Radiator Springs in the Cars movie. When Interstate
+      40 bypassed the town, Angel Delgadillo, a founding member of the Historic
+      Route 66 Association of Arizona (established in 1987), campaigned to have
+      "Historic Route 66" signage installed along the former US highway.'
+    places:
+    - food: Delgadillo's Snow Cap
+    - place: Angel & Vilma Delgadillo's Original Route 66 Gift Shop
+    - place: Classic Cars at Octane Art on Route 66
+  - area: Kingman
+    places:
+    - place: Antares Point Visitor Center and Gift Shop - Route 66
+    - place: Powerhouse Visitor Center
+  - area: Oatman
+    notes:
+    - Old timey looking town with burros roaming around, back from the town's gold
+      rush era. Has a great vibe and is in the middle of a mountain pass.
+  - area: Golden Valley
+    places:
+    - place: Murals And Memorial
+    - place: Cool Springs Station
   - area: Phoenix
   - area: Tucson
   - area: Barringer Crater (Meteor Crater Natural Landmark)
@@ -188,6 +234,65 @@ regions:
       dishes:
       - dish: Curry Chicken Katsu
   - area: San Jose
+  - area: Amboy
+    places:
+    - stay: Roy's Motel & Cafe
+    - place: Amboy Crater
+  - area: Ludlow
+    places:
+    - food: Ludlow Cafe
+  - area: Newberry Springs
+    places:
+    - food: Bagdad Cafe
+  - area: Barstow
+    places:
+    - food: DiNapoli's Firehouse
+      dishes:
+      - dish: Alfredo Pizza
+        verdict: It's Aight
+    - place: Harvey House
+  - area: Calico
+    notes:
+    - Ghost town attraction
+  - area: Oro Grande
+    places:
+    - place: Elmer's Bottle Tree Ranch
+  - area: Victorville
+    places:
+    - place: California Route 66 Museum
+  - area: San Bernardino
+    places:
+    - place: Historic Original McDonald's Museum
+  - area: Cucamonga
+    places:
+    - place: Cucamonga Service Station
+  - area: Los Angeles
+    places:
+    - place: Griffith Observatory
+    - place: Santa Monica Pier
+    - place: Santa Monica Beach
+  - area: Aliso Viejo
+    places:
+    - food: Vox Kitchen
+      dishes:
+      - dish: Chicken Thigh Saltado Fries
+        verdict: Lit
+    - food: Coco Curry
+      dishes:
+      - dish: Curry Chicken Cutlet
+        verdict: Lit
+    - food: Fennel Kitchen
+      dishes:
+      - dish: Chicken Kabob
+        verdict: Not Bad
+    - food: Manaao
+      dishes:
+      - dish: Panang Curry
+        verdict: Pretty Good
+      - dish: Thai Hainan Fried Chicken
+        verdict: Not Bad
+      - dish: Chu Chee Curry with Fried Catfish
+        verdict: Pretty Good
 - region: Colorado
   areas:
   - area: Pikes Peak
