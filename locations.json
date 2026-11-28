@@ -403,6 +403,10 @@
     "lat": 37.10147,
     "lng": -109.99084
   },
+  "Fort Bragg, California": {
+    "lat": 39.44366,
+    "lng": -123.80576
+  },
   "Franconia Notch State Park, New Hampshire": {
     "lat": 44.14438,
     "lng": -71.69095
@@ -460,10 +464,6 @@
     "lng": -109.92679
   },
   "Grand Canyon National Park": {
-    "lat": 36.30785,
-    "lng": -112.2929
-  },
-  "Grand Canyon National Park, Arizona": {
     "lat": 36.30785,
     "lng": -112.2929
   },
@@ -775,6 +775,10 @@
     "lat": 35.14603,
     "lng": -90.05178
   },
+  "Mendocino, California": {
+    "lat": 39.31765,
+    "lng": -123.41264
+  },
   "Mesa Verde National Park": {
     "lat": 37.25378,
     "lng": -108.4556
@@ -882,6 +886,10 @@
   "Natural Bridges National Monument": {
     "lat": 37.6026,
     "lng": -110.01118
+  },
+  "Natural Bridges, Oregon": {
+    "lat": 42.18943,
+    "lng": -124.36603
   },
   "Needles Highway, South Dakota": {
     "lat": 43.84333,
@@ -1070,6 +1078,10 @@
   "Redwood National Park": {
     "lat": 41.76807,
     "lng": -124.0505
+  },
+  "Redwood National and State Parks": {
+    "lat": 41.46135,
+    "lng": -124.0481
   },
   "Rhine Falls, Switzerland": {
     "lat": 47.67836,
@@ -1354,6 +1366,10 @@
   "West Virginia, United States": {
     "lat": 38.47584,
     "lng": -80.84084
+  },
+  "Westport Beach, California": {
+    "lat": 39.67859,
+    "lng": -123.79113
   },
   "White Mesa, Utah": {
     "lat": 37.46072,

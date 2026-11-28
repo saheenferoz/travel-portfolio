@@ -7,6 +7,41 @@
   "gridColumns": 4,
   "photos": [
     {
+      "src": "photos/2026-11-27_Natural_Bridges,_Oregon.JPG",
+      "caption": "",
+      "location": "Natural Bridges, Oregon",
+      "date": "2026-11-27",
+      "map": ""
+    },
+    {
+      "src": "photos/2026-11-27_Redwood_National_and_State_Parks.JPG",
+      "caption": "",
+      "location": "Redwood National and State Parks",
+      "date": "2026-11-27",
+      "map": ""
+    },
+    {
+      "src": "photos/2026-11-26_Fort_Bragg,_California.JPG",
+      "caption": "",
+      "location": "Fort Bragg, California",
+      "date": "2026-11-26",
+      "map": ""
+    },
+    {
+      "src": "photos/2026-11-26_Mendocino,_California.JPG",
+      "caption": "",
+      "location": "Mendocino, California",
+      "date": "2026-11-26",
+      "map": ""
+    },
+    {
+      "src": "photos/2026-11-26_Westport_Beach,_California.JPG",
+      "caption": "",
+      "location": "Westport Beach, California",
+      "date": "2026-11-26",
+      "map": ""
+    },
+    {
       "src": "photos/2026-11-11_Amboy,_California.JPG",
       "caption": "",
       "location": "Amboy, California",
