@@ -9,34 +9,6 @@ html {
   --sticky-height: 52px;
 }
 
-.gallery-page .site-header {
-  padding: 44px var(--gutter) 30px;
-}
-
-.gallery-page .site-owner {
-  gap: 28px;
-}
-
-.gallery-page .avatar {
-  width: 120px;
-  height: 120px;
-}
-
-.gallery-page .name {
-  font-size: 44px;
-}
-
-/* Starts beside the name, then sticks on the same line as the years. */
-.gallery-page .site-nav {
-  position: sticky;
-  top: 0;
-  z-index: 6;
-  align-items: center;
-  width: max-content;
-  height: 52px;
-  margin: -123px var(--gutter) 71px auto;
-}
-
 .year-nav {
   position: sticky;
   top: 0;
@@ -186,18 +158,6 @@ html {
     --sticky-height: 94px;
   }
 
-  .gallery-page .site-header {
-    padding-bottom: 18px;
-  }
-
-  .gallery-page .site-nav {
-    width: auto;
-    height: 46px;
-    margin: 0;
-    padding: 0 var(--gutter);
-    background: #000;
-  }
-
   .year-nav {
     top: 46px;
     padding-top: 0;
@@ -205,27 +165,6 @@ html {
 }
 
 @media (max-width: 760px) {
-  .gallery-page .site-header {
-    padding-top: 32px;
-  }
-
-  .gallery-page .site-owner {
-    gap: 18px;
-  }
-
-  .gallery-page .avatar {
-    width: 84px;
-    height: 84px;
-  }
-
-  .gallery-page .name {
-    font-size: 30px;
-  }
-
-  .gallery-page .tagline {
-    font-size: 16px;
-  }
-
   .photo-gallery {
     padding: 0 12px 60px;
   }

@@ -615,32 +615,6 @@
   color: var(--text-soft);
 }
 
-.verdict {
-  margin-left: 8px;
-  font-size: 15px;
-  white-space: nowrap;
-}
-
-.verdict.is-lit {
-  color: #8fe6ab;
-}
-
-.verdict.is-pretty-good {
-  color: #bfeb98;
-}
-
-.verdict.is-not-bad {
-  color: #ecdc93;
-}
-
-.verdict.is-it-s-aight {
-  color: #f2c69c;
-}
-
-.verdict.is-never-again {
-  color: #ffb5ac;
-}
-
 .panel .panel-more {
   min-height: 44px;
   margin: 2px 0 -10px 24px;
