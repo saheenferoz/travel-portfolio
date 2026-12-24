@@ -221,6 +221,94 @@
     });
   }
 
+  /* ---- Year links ---- */
+
+  var yearNav = document.getElementById("year-nav");
+  var yearMarks = [];
+  // The last years are too short to reach the top of a tall screen, so a
+  // clicked year stays highlighted until the page scrolls away from it.
+  var pinnedMark = null;
+  var pinnedScrollY = 0;
+
+  function renderYearNav() {
+    yearMarks = Array.from(gallery.querySelectorAll(".year-heading")).map(function (heading) {
+      var link = document.createElement("a");
+      link.className = "year-nav-link";
+      link.href = "#" + heading.id;
+      link.textContent = heading.textContent;
+      heading.tabIndex = -1;
+      var mark = { heading: heading, link: link };
+      link.addEventListener("click", function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        history.replaceState(history.state, "", link.href);
+        jumpToYear(mark);
+      });
+      yearNav.appendChild(link);
+      return mark;
+    });
+    yearNav.hidden = yearMarks.length < 2;
+    if (yearNav.hidden) return;
+
+    var queued = false;
+    function queueUpdate() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () {
+        queued = false;
+        updateCurrentYear();
+      });
+    }
+    window.addEventListener("scroll", queueUpdate, { passive: true });
+    window.addEventListener("resize", queueUpdate);
+    updateCurrentYear();
+  }
+
+  function jumpToYear(mark) {
+    // Instant: a smooth scroll would load every thumbnail along the way.
+    mark.heading.scrollIntoView({ block: "start", behavior: "instant" });
+    mark.heading.focus({ preventScroll: true });
+    pinnedMark = mark;
+    pinnedScrollY = window.scrollY;
+    updateCurrentYear();
+  }
+
+  /** The current year is the last one whose heading is above a line just below
+      the years; the line slides to the bottom as the page runs out of scroll. */
+  function updateCurrentYear() {
+    if (pinnedMark && Math.abs(window.scrollY - pinnedScrollY) > 2) pinnedMark = null;
+    var current = pinnedMark;
+    if (!current) {
+      var viewport = window.innerHeight;
+      var top = 90;
+      var remaining = document.documentElement.scrollHeight - viewport - window.scrollY;
+      var line = Math.max(top, viewport - Math.max(0, remaining));
+      current = yearMarks[0];
+      yearMarks.forEach(function (mark) {
+        if (mark.heading.getBoundingClientRect().top <= line) current = mark;
+      });
+    }
+    if (current.link.classList.contains("is-current")) return;
+
+    yearMarks.forEach(function (mark) {
+      mark.link.classList.toggle("is-current", mark === current);
+      if (mark === current) mark.link.setAttribute("aria-current", "true");
+      else mark.link.removeAttribute("aria-current");
+    });
+    // On a phone the years overflow, so keep the current one in the middle.
+    yearNav.scrollTo({
+      left: current.link.offsetLeft - (yearNav.clientWidth - current.link.offsetWidth) / 2,
+      behavior: "instant",
+    });
+  }
+
+  /** The headings are rendered by script, so the browser misses #year-2021. */
+  function jumpToYearInUrl() {
+    yearMarks.forEach(function (mark) {
+      if (window.location.hash === "#" + mark.heading.id) jumpToYear(mark);
+    });
+  }
+
   /* ---- Photo links ----
      An open photo is in the URL as #photo=<filename without extension>, so it
      can be shared, and it has its own history entry, so Back closes it. */
@@ -257,6 +345,7 @@
     var index = indexFromUrl();
     if (index === -1) {
       if (isLightboxOpen()) hideLightbox();
+      history.scrollRestoration = "auto";
     } else if (!isLightboxOpen()) {
       showLightbox(index);
     } else if (index !== currentIndex) {
@@ -266,6 +355,9 @@
   }
 
   function openLightbox(index) {
+    // Otherwise closing restores the old scroll position at an unpredictable
+    // moment, undoing the scroll to the photo last viewed.
+    history.scrollRestoration = "manual";
     history.pushState({ openedFromGrid: true }, "", photoHash(index));
     showLightbox(index);
   }
@@ -388,6 +480,8 @@
       renderProfile(data.profile);
       photos = data.photos;
       renderGrid(photos);
+      renderYearNav();
+      jumpToYearInUrl();
       syncLightboxToUrl();
     })
     .catch(function (err) {

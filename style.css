@@ -112,6 +112,63 @@ main {
   gap: 56px;
 }
 
+/* Stays in view while scrolling; full-bleed so photos pass cleanly beneath. */
+.year-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  gap: 4px;
+  margin: 0 calc(-1 * var(--page-gutter)) 24px;
+  padding: 8px calc(var(--page-gutter) - 10px);
+  background: var(--bg);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.year-nav[hidden] {
+  display: none;
+}
+
+.year-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.year-nav-link {
+  flex-shrink: 0;
+  padding: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.year-nav-link:hover,
+.year-nav-link:focus-visible,
+.year-nav-link.is-current {
+  color: var(--text-primary);
+}
+
+.year-nav-link.is-current {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+
+/* Keeps jumped-to headings and refocused photos clear of the sticky years. */
+.year-heading,
+.grid-item {
+  scroll-margin-top: 76px;
+}
+
+.year-heading:focus {
+  outline: none;
+}
+
 .year-section:last-child {
   margin-bottom: 0;
 }
