@@ -245,6 +245,8 @@ main {
 .lightbox.active {
   opacity: 1;
   visibility: visible;
+  /* Visible at once on open: a hidden element cannot take focus. */
+  transition: opacity 0.25s ease, visibility 0s;
 }
 
 .lightbox-content {
@@ -807,6 +809,8 @@ body.map-page .avatar {
 .log-panel.is-open {
   visibility: visible;
   transform: translateX(0);
+  /* Visible at once on open: a hidden element cannot take focus. */
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1), visibility 0s;
 }
 
 .log-panel-close {
@@ -849,7 +853,8 @@ body.map-page .avatar {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .log-panel {
+  .log-panel,
+  .log-panel.is-open {
     transition: none;
   }
 }

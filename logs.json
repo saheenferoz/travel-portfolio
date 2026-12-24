@@ -7167,7 +7167,7 @@
       "area": "Madison",
       "type": "sight",
       "name": "Memorial Union",
-      "location": "Madison Wisconsin"
+      "location": "Madison, Wisconsin"
     },
     {
       "id": "wisconsin-madison-union-south",
@@ -7176,7 +7176,7 @@
       "area": "Madison",
       "type": "sight",
       "name": "Union South",
-      "location": "Madison Wisconsin"
+      "location": "Madison, Wisconsin"
     },
     {
       "id": "wisconsin-madison-bascom-hill",
@@ -7185,7 +7185,7 @@
       "area": "Madison",
       "type": "sight",
       "name": "Bascom Hill",
-      "location": "Madison Wisconsin"
+      "location": "Madison, Wisconsin"
     },
     {
       "id": "wisconsin-madison-lake-mendota",
@@ -7194,7 +7194,7 @@
       "area": "Madison",
       "type": "sight",
       "name": "Lake Mendota",
-      "location": "Madison Wisconsin"
+      "location": "Madison, Wisconsin"
     },
     {
       "id": "wisconsin-madison-estacion-inka",
@@ -7203,7 +7203,7 @@
       "area": "Madison",
       "type": "food",
       "name": "Estacion Inka",
-      "location": "Madison Wisconsin",
+      "location": "Madison, Wisconsin",
       "items": [
         {
           "name": "Rotisserie chicken",
@@ -7222,7 +7222,7 @@
       "area": "Madison",
       "type": "food",
       "name": "Mirch Masala",
-      "location": "Madison Wisconsin",
+      "location": "Madison, Wisconsin",
       "items": [
         {
           "name": "Chicken korma",
@@ -7237,7 +7237,7 @@
       "area": "Madison",
       "type": "food",
       "name": "Der Rathskeller",
-      "location": "Madison Wisconsin"
+      "location": "Madison, Wisconsin"
     },
     {
       "id": "wisconsin-madison-cheba-hut",
@@ -7246,7 +7246,7 @@
       "area": "Madison",
       "type": "food",
       "name": "Cheba Hut",
-      "location": "Madison Wisconsin"
+      "location": "Madison, Wisconsin"
     },
     {
       "id": "wisconsin-madison-dotty-dumpling-s-dowry",
@@ -7255,7 +7255,7 @@
       "area": "Madison",
       "type": "food",
       "name": "Dotty Dumpling's Dowry",
-      "location": "Madison Wisconsin"
+      "location": "Madison, Wisconsin"
     },
     {
       "id": "wisconsin-madison-paul-s-pel-meni",
@@ -7264,7 +7264,7 @@
       "area": "Madison",
       "type": "food",
       "name": "Paul's Pel'meni",
-      "location": "Madison Wisconsin",
+      "location": "Madison, Wisconsin",
       "items": [
         {
           "name": "Potato dumplings with the works",
@@ -7279,7 +7279,7 @@
       "area": "Madison",
       "type": "food",
       "name": "Strada",
-      "location": "Madison Wisconsin",
+      "location": "Madison, Wisconsin",
       "items": [
         {
           "name": "Thai chicken pizza",
@@ -7294,7 +7294,7 @@
       "area": "Madison",
       "type": "food",
       "name": "Ginger Root",
-      "location": "Madison Wisconsin"
+      "location": "Madison, Wisconsin"
     },
     {
       "id": "wisconsin-madison-naf-naf",
@@ -7303,7 +7303,7 @@
       "area": "Madison",
       "type": "food",
       "name": "Naf Naf",
-      "location": "Madison Wisconsin"
+      "location": "Madison, Wisconsin"
     },
     {
       "id": "wisconsin-madison-sencha-tea-bar",
@@ -7312,7 +7312,7 @@
       "area": "Madison",
       "type": "food",
       "name": "Sencha Tea Bar",
-      "location": "Madison Wisconsin"
+      "location": "Madison, Wisconsin"
     },
     {
       "id": "wisconsin-bayfield-lake-trout",

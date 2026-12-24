@@ -77,6 +77,13 @@
 
   /* ---- Lightbox ---- */
 
+  /** Keeps Tab and screen readers inside the open photo viewer. */
+  function setBackgroundInert(inert) {
+    document.querySelectorAll("body > :not(.lightbox):not(script)").forEach(function (el) {
+      el.inert = inert;
+    });
+  }
+
   /** Binds the standard lightbox markup; open() scopes navigation to one set. */
   function createLightbox() {
     var lightbox = document.getElementById("lightbox");
@@ -101,7 +108,7 @@
       var photo = active[index];
       var thumb = thumbSrcFor(photo);
 
-      img.alt = photo.caption || "";
+      img.alt = photo.caption || photo.location || "";
       if (thumb !== photo.src) {
         img.src = thumb;
         var hi = new Image();
@@ -139,12 +146,14 @@
       update();
       lightbox.classList.add("active");
       document.body.classList.add("lightbox-open");
+      setBackgroundInert(true);
       closeBtn.focus();
     }
 
     function close() {
       lightbox.classList.remove("active");
       document.body.classList.remove("lightbox-open");
+      setBackgroundInert(false);
       if (restoreFocusTo) restoreFocusTo.focus();
     }
 
@@ -165,7 +174,11 @@
     });
     document.addEventListener("keydown", function (e) {
       if (!isOpen()) return;
-      if (e.key === "Escape") close();
+      if (e.key === "Escape") {
+        // One press closes only the photo, not the log panel beneath it.
+        e.stopImmediatePropagation();
+        close();
+      }
       if (e.key === "ArrowLeft") navigate(-1);
       if (e.key === "ArrowRight") navigate(1);
     });

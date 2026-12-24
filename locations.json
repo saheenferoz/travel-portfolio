@@ -723,10 +723,6 @@
     "lat": 24.47115,
     "lng": 39.61112
   },
-  "Madison Wisconsin": {
-    "lat": 43.07305,
-    "lng": -89.40123
-  },
   "Madison, Wisconsin": {
     "lat": 43.07469,
     "lng": -89.38417
@@ -1091,10 +1087,6 @@
     "lat": 41.76807,
     "lng": -124.0505
   },
-  "Redwood National and State Parks": {
-    "lat": 41.46135,
-    "lng": -124.0481
-  },
   "Rhine Falls, Switzerland": {
     "lat": 47.67836,
     "lng": 8.61487
@@ -1358,6 +1350,10 @@
   "Virginia, United States": {
     "lat": 37.12322,
     "lng": -78.49277
+  },
+  "Vizhinjam Beach, Kerala": {
+    "lat": 8.3768,
+    "lng": 76.988
   },
   "Voyageurs National Park": {
     "lat": 48.46555,

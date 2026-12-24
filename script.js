@@ -122,7 +122,7 @@
     const img = document.createElement("img");
     var thumb = thumbSrcFor(photo);
     img.src = thumb;
-    img.alt = photo.caption || "";
+    img.alt = photo.caption || photo.location || "";
     img.loading = "lazy";
 
     function markImageLoaded() {
@@ -214,17 +214,26 @@
     setupGridScrollReveal();
   }
 
+  /** Keeps Tab and screen readers inside the open photo viewer. */
+  function setBackgroundInert(inert) {
+    document.querySelectorAll("body > :not(.lightbox):not(script)").forEach(function (el) {
+      el.inert = inert;
+    });
+  }
+
   function openLightbox(index) {
     currentIndex = index;
     updateLightboxContent();
     lightbox.classList.add("active");
     document.body.classList.add("lightbox-open");
+    setBackgroundInert(true);
     closeBtn.focus();
   }
 
   function closeLightbox() {
     lightbox.classList.remove("active");
     document.body.classList.remove("lightbox-open");
+    setBackgroundInert(false);
     const items = gallery.querySelectorAll(".grid-item");
     if (items[currentIndex]) items[currentIndex].focus();
   }
@@ -245,7 +254,7 @@
     var fullSrc = photo.src;
     var thumb = thumbSrcFor(photo);
 
-    lightboxImg.alt = photo.caption || "";
+    lightboxImg.alt = photo.caption || photo.location || "";
 
     if (thumb !== fullSrc) {
       lightboxImg.src = thumb;
