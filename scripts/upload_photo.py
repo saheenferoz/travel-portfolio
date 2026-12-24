@@ -27,6 +27,8 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import photo_info
+
 
 def repo_root() -> Path:
     p = Path(__file__).resolve().parent.parent
@@ -167,7 +169,7 @@ def thumb_sips(src: Path, dest: Path, max_edge: int) -> bool:
 
 def thumb_pillow(src: Path, dest: Path, max_edge: int) -> None:
     try:
-        from PIL import Image
+        from PIL import Image, ImageOps
     except ImportError as e:
         sys.exit(
             "Need Pillow for thumbnails when sips is unavailable: pip install Pillow\n"
@@ -177,6 +179,7 @@ def thumb_pillow(src: Path, dest: Path, max_edge: int) -> None:
     suf = dest.suffix.lower()
     fmt = "JPEG" if suf in (".jpg", ".jpeg") else "PNG"
     with Image.open(src) as im:
+        im = ImageOps.exif_transpose(im)  # phones store portrait photos sideways
         im.thumbnail((max_edge, max_edge), Image.Resampling.LANCZOS)
         out = im.convert("RGB") if fmt == "JPEG" and im.mode in ("RGBA", "P") else im
         save_kw = {"quality": 88, "optimize": True} if fmt == "JPEG" else {}
@@ -272,6 +275,11 @@ def main() -> None:
     with json_path.open("w", encoding="utf-8", newline="\n") as f:
         json.dump(data, f, indent=2, ensure_ascii=False)
         f.write("\n")
+
+    try:
+        photo_info.sync(root, {p.name for p in thumbs_dir.iterdir() if p.is_file()})
+    except ImportError:
+        print("Pillow is not installed, so GitHub Actions will add the map pin after you push.")
 
     print(f"Photo:  {dest_photo.relative_to(root)}")
     print(f"Thumb:  {dest_thumb.relative_to(root)}")

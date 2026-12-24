@@ -1,6 +1,7 @@
 # After you push a new image into photos/ with the usual filename pattern,
 # this workflow adds a photos.json row (date/location parsed from the name),
-# writes the matching file under photos/thumbs/, sorts the list, rebuilds
+# writes the matching files under photos/thumbs/ and photos/pins/, records its
+# shape and colours in photo-info.json, sorts the list, rebuilds
 # logs.json from the YAML files under logs/, geocodes any new photo or log
 # locations into locations.json (for the map page), and pushes.
 # Commit subject includes [skip ci] so this job does not re-trigger itself.
@@ -49,7 +50,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add photos.json photos/thumbs locations.json logs.json
+          git add photos.json photo-info.json photos/thumbs photos/pins locations.json logs.json
           if git diff --staged --quiet; then
             echo "Nothing to commit."
             exit 0
