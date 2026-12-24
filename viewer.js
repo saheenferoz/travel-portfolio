@@ -1,4 +1,4 @@
-/* Full-screen photo viewer and small photo helpers for the map and gallery. */
+/* Full-screen photo viewer and small photo helpers, for all three pages. */
 (function () {
   "use strict";
 

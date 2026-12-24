@@ -1,5 +1,4 @@
-/* Shared by the map and gallery pages: type, header and full-screen viewer.
-   The logs page has its own look in style.css. */
+/* Shared by all three pages: type, header, log ratings and full-screen viewer. */
 
 @font-face {
   font-family: "Instrument Sans";
@@ -120,6 +119,100 @@ button {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 8px;
+}
+
+/* The gallery and logs pages scroll, so they have room for a bigger header. */
+.tall-header .site-header {
+  padding: 44px var(--gutter) 30px;
+}
+
+.tall-header .site-owner {
+  gap: 28px;
+}
+
+.tall-header .avatar {
+  width: 120px;
+  height: 120px;
+}
+
+.tall-header .name {
+  font-size: 44px;
+}
+
+/* Starts beside the name, then sticks to the top as the page scrolls. */
+.tall-header .site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  align-items: center;
+  width: max-content;
+  height: 52px;
+  margin: -123px var(--gutter) 71px auto;
+}
+
+@media (max-width: 860px) {
+  .tall-header .site-header {
+    padding-bottom: 18px;
+  }
+
+  .tall-header .site-nav {
+    width: auto;
+    height: 46px;
+    margin: 0;
+    padding: 0 var(--gutter);
+    background: #000;
+  }
+}
+
+@media (max-width: 760px) {
+  .tall-header .site-header {
+    padding-top: 32px;
+  }
+
+  .tall-header .site-owner {
+    gap: 18px;
+  }
+
+  .tall-header .avatar {
+    width: 84px;
+    height: 84px;
+  }
+
+  .tall-header .name {
+    font-size: 30px;
+  }
+
+  .tall-header .tagline {
+    font-size: 16px;
+  }
+}
+
+/* ---- Log ratings ---- */
+
+.verdict {
+  margin-left: 8px;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.verdict.is-lit {
+  color: #8fe6ab;
+}
+
+.verdict.is-pretty-good {
+  color: #bfeb98;
+}
+
+.verdict.is-not-bad {
+  color: #ecdc93;
+}
+
+.verdict.is-it-s-aight {
+  color: #f2c69c;
+}
+
+.verdict.is-never-again {
+  color: #ffb5ac;
 }
 
 /* ---- Full-screen photo ---- */

@@ -1,0 +1,459 @@
+/* Logs page: one band per country, which unfolds into its map, regions and log. */
+
+:root {
+  --sticky-height: 52px;
+}
+
+html {
+  scrollbar-gutter: stable; /* no sideways jump when a photo opens */
+}
+
+/* The page links sit on this strip once they stick. */
+.logs-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: var(--sticky-height);
+  margin-top: -30px;
+  background: #000;
+}
+
+.logs {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  min-height: 60vh;
+  padding-bottom: 120px;
+}
+
+/* ---- Country ---- */
+
+.country {
+  --back: #1a1a1a;
+  --dim: #dcdcdc;
+  background: var(--back);
+  overflow-anchor: none; /* logs.js keeps the tapped country in place */
+  scroll-margin-top: var(--sticky-height);
+}
+
+.country h2 {
+  margin: 0;
+}
+
+/* The same height for every country, with or without a photo. */
+.country-name {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  height: 168px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-align: left;
+  overflow: hidden;
+}
+
+.country-name:focus-visible {
+  outline-offset: -4px;
+}
+
+.country-photo {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 64%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.country-photo + .country-text::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, var(--back) 38%, transparent 78%);
+}
+
+.country-text {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  align-content: flex-end;
+  gap: 4px 20px;
+  padding: 24px var(--gutter);
+}
+
+.country-title {
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.country-count {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--dim);
+}
+
+.country-icon {
+  position: absolute;
+  top: 50%;
+  right: var(--gutter);
+  width: 120px;
+  height: 120px;
+  margin-top: -60px;
+}
+
+.country svg path {
+  fill: rgba(255, 255, 255, 0.12);
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 0.9;
+}
+
+/* ---- Unfolding ---- */
+
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  grid-template-columns: minmax(0, 1fr);
+  transition: grid-template-rows 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.is-open > .fold {
+  grid-template-rows: 1fr;
+}
+
+.fold-inner {
+  min-height: 0;
+  overflow: hidden;
+  overflow: clip; /* unlike hidden, lets the regions stick */
+}
+
+.country-inside {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 30px 56px;
+  padding: 14px var(--gutter) 56px;
+  opacity: 0;
+  transform: translateY(-14px);
+  transition: opacity 0.25s, transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.is-open .country-inside {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.45s 0.15s, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---- Map and regions ---- */
+
+.country-map {
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 380px;
+}
+
+.country-map.is-big {
+  aspect-ratio: 1000 / 560;
+  max-width: none;
+}
+
+.country-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.country-map circle {
+  fill: #fff;
+  opacity: 0.42;
+  transition: opacity 0.25s, r 0.25s;
+}
+
+.country-map .is-here {
+  opacity: 1;
+}
+
+.regions {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  position: sticky;
+  top: calc(var(--sticky-height) + 12px);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(170px, 100%), 1fr));
+  gap: 0 12px;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+
+.regions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 5px;
+  background: none;
+  color: #fff;
+  font-size: 16px;
+  text-align: left;
+}
+
+.regions button:focus-visible {
+  outline-offset: -2px;
+}
+
+.regions button:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.regions button[aria-pressed="true"] {
+  background: #fff;
+  color: #000;
+  font-weight: 600;
+}
+
+.region-count {
+  font-weight: 400;
+}
+
+/* ---- Places ---- */
+
+.region-log h3,
+.region-log h4,
+.region-log h5 {
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.region-log h3 {
+  font-size: 34px;
+  letter-spacing: -0.01em;
+  scroll-margin-top: calc(var(--sticky-height) + 18px);
+}
+
+.region-log .count {
+  margin-left: 8px;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--dim);
+}
+
+.place {
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  scroll-margin-top: var(--sticky-height);
+}
+
+.region-log h4 {
+  margin-bottom: 16px;
+  font-size: 23px;
+}
+
+/* Whole photos: each one's width follows its shape. */
+.place-photos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 14px 10px;
+  margin-bottom: 20px;
+}
+
+.place-photo {
+  --tint: 150, 150, 150;
+  flex: var(--ratio) 1 calc(var(--ratio) * 140px);
+  min-width: 0;
+  max-width: min(100%, calc(var(--ratio) * 215px));
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  font-size: 15px;
+  line-height: 1.3;
+  text-align: left;
+  scroll-margin: calc(var(--sticky-height) + 12px) 0 12px;
+}
+
+.place-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+  border-radius: 3px;
+  background: rgba(var(--tint), 0.25);
+  transition: box-shadow 0.4s, transform 0.4s;
+}
+
+.place-photo span {
+  display: block;
+  margin-top: 6px;
+}
+
+.place-photo:focus-visible img {
+  box-shadow: 0 0 60px -6px rgba(var(--tint), 0.9);
+}
+
+@media (hover: hover) {
+  .place-photo:hover img {
+    transform: scale(1.02);
+    box-shadow: 0 0 60px -6px rgba(var(--tint), 0.9);
+  }
+
+  .country-name:hover .country-photo {
+    transform: scale(1.04);
+  }
+}
+
+.place-types {
+  columns: 2 230px;
+  column-gap: 36px;
+  margin-bottom: -22px;
+}
+
+.place-types section {
+  break-inside: avoid;
+  padding-bottom: 22px;
+}
+
+/* One type alone runs across both columns, so nothing follows it. */
+.place-types.is-single {
+  margin-bottom: 0;
+}
+
+.is-single section {
+  break-inside: auto;
+  padding-bottom: 0;
+}
+
+.region-log h5 {
+  font-size: 16px;
+  color: var(--dim);
+  break-after: avoid;
+}
+
+.place-types ul {
+  margin: 4px 0 0;
+  padding: 0 0 0 20px;
+}
+
+.place-types li {
+  margin-top: 9px;
+  font-size: 16px;
+  line-height: 1.35;
+  break-inside: avoid;
+  scroll-margin-top: calc(var(--sticky-height) + 18px);
+}
+
+.place-types li::marker {
+  color: var(--dim);
+}
+
+.place-types p {
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--dim);
+  color: color-mix(in srgb, var(--dim) 80%, transparent);
+}
+
+.show-all {
+  min-height: 44px;
+  margin: 4px 0 0 20px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  font-size: 15px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (max-width: 860px) {
+  :root {
+    --sticky-height: 46px;
+  }
+
+  .logs-bar {
+    display: none; /* the page links have their own strip here */
+  }
+
+  .country-name {
+    height: 148px;
+  }
+
+  .country-text {
+    padding-block: 20px;
+  }
+
+  .country-icon {
+    top: 12px;
+    width: 72px;
+    height: 72px;
+    margin-top: 0;
+  }
+
+  .country-inside {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  /* Three rows that scroll sideways. */
+  .regions {
+    grid-column: 1;
+    grid-row: auto;
+    position: relative;
+    top: 0;
+    grid-template-columns: none;
+    grid-template-rows: repeat(3, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    max-height: none;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 0 calc(var(--gutter) - 10px) 8px;
+    overflow-x: auto;
+  }
+
+  .place-photos {
+    gap: 8px;
+  }
+
+  .place-photo {
+    flex-basis: calc(var(--ratio) * 96px);
+    max-width: min(100%, calc(var(--ratio) * 190px));
+  }
+}
+
+.is-still .fold,
+.is-still .country-inside {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fold,
+  .country-inside,
+  .is-open .country-inside,
+  .country-photo,
+  .country-map circle,
+  .place-photo img {
+    transition: none;
+  }
+
+  .place-photo:hover img,
+  .country-name:hover .country-photo {
+    transform: none;
+  }
+}

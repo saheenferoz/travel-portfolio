@@ -17,3 +17,7 @@ Use **`main`**.
    Actions removes the matching **`photos.json`** and **`photo-info.json`** entries and deletes its copies in **`photos/thumbs/`** and **`photos/pins/`**.
 
 If the filename does not follow the pattern above, Actions skips that file (check the workflow log).
+
+## Logs page
+
+Countries, regions, places and entries come from **`logs/*.yaml`**, and photos appear under the place they were taken. The photo behind a country's name is its newest wide photo, unless **`COVERS`** at the top of **`logs.js`** names one.

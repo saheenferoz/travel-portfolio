@@ -11,21 +11,9 @@
   const SHORT_LIST = 6;
   const DEFAULT_TINT = "150,150,150";
 
-  // [type, heading, heading when there is only one]
-  const LOG_TYPES = [
-    ["sight", "Sights", "Sight"],
-    ["trail", "Trails", "Trail"],
-    ["activity", "Activities", "Activity"],
-    ["event", "Events", "Event"],
-    ["food", "Food", "Food"],
-    ["drive", "Drives", "Drive"],
-    ["wildlife", "Wildlife", "Wildlife"],
-    ["stay", "Stays", "Stay"],
-    ["note", "Notes", "Note"],
-  ];
-
   const { W, H } = MapShapes;
   const { fileName, thumbFor, formatDate, reducedMotion } = Photos;
+  const { hasDetails } = LogCard;
   const el = document.getElementById("map");
   const stage = document.getElementById("map-stage");
   const countryList = document.getElementById("map-countries");
@@ -708,15 +696,13 @@
     select(Math.min(photoIndex, photos.length - 1));
   }
 
-  const hasDetails = (entry) => (entry.notes || []).length > 0 || (entry.items || []).length > 0;
-
   function renderPanelLogs(entries, title, hasPhotos) {
     // A lone entry that only repeats the heading above it adds nothing.
     const repeatsTitle = entries.length === 1 && entries[0].name === title;
     if (repeatsTitle && hasPhotos && !hasDetails(entries[0]) && !entries[0].verdict) return;
 
     const box = node("div", "panel-logs", "", panel);
-    LOG_TYPES.forEach(([type, many, one]) => {
+    LogCard.TYPES.forEach(([type, many, one]) => {
       let list = entries.filter((e) => e.type === type);
       if (!list.length) return;
       const section = node("section", "", "", box);
@@ -733,7 +719,7 @@
       }
       if (!repeatsTitle || hasDetails(list[0]) || list[0].verdict) {
         const ul = node("ul", "", "", section);
-        list.forEach((entry) => renderEntry(entry, repeatsTitle, ul));
+        ul.append(...list.map((entry) => LogCard.renderEntry(entry, { hideName: repeatsTitle })));
       }
       if (!isLong) return;
 
@@ -751,20 +737,6 @@
         again.focus({ preventScroll: true });
         if (isExpanded) again.scrollIntoView({ block: "nearest" });
       });
-    });
-  }
-
-  function renderEntry(entry, hideName, list) {
-    const li = node("li", "", "", list);
-    const verdict = (text, parent) => {
-      if (text) node("span", "verdict is-" + LogCard.slugify(text), text, parent);
-    };
-    if (!hideName) li.append(entry.name);
-    verdict(entry.verdict, li);
-    (entry.notes || []).forEach((note) => node("p", "", note, li));
-    (entry.items || []).forEach((item) => {
-      const line = node("p", "", [item.name].concat(item.notes || []).join(". "), li);
-      verdict(item.verdict, line);
     });
   }
 
