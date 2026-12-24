@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 Scan photos/ for images, add missing entries to photos.json (from filename),
-ensure photos/thumbs/ exists for each, then sort the gallery list.
+ensure photos/thumbs/, photos/pins/ and photo-info.json cover each, then sort
+the gallery list.
 
 Removes photos.json rows (and matching thumbs) when the full-size file was
 deleted from photos/ so the gallery stays in sync.
@@ -20,6 +21,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import photo_info
 import upload_photo
 
 IMAGE_EXT = frozenset({".jpg", ".jpeg", ".png", ".webp"})
@@ -147,6 +149,10 @@ def main() -> None:
                 print(f"wrote thumb: {dest_thumb.relative_to(root)}")
             except Exception as e:
                 sys.exit(f"thumbnail failed for {path.name}: {e}")
+
+    info_added = photo_info.sync(root, actual)
+    if info_added:
+        print(f"wrote map pins and photo info: {info_added}")
 
     upload_photo.sort_photos_list(photos)
 

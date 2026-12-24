@@ -1,5 +1,5 @@
-/* Shared between the logs page and the map's log mode, so a place renders the
-   same in a page section and in a map panel. Exposes window.LogCard. */
+/* Used by the logs page; the map shares the grouping helpers, so a place is
+   named the same on both. Exposes window.LogCard. */
 (function () {
   var TYPE_ORDER = ["sight", "trail", "activity", "event", "food", "drive", "wildlife", "note"];
   var TYPE_LABELS = {

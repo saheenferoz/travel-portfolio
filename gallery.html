@@ -15,46 +15,35 @@
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Snow-capped Mt. Fuji" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="vendor/fonts/instrument-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="gallery.css">
 </head>
-<body>
+<body class="gallery-page">
 
-  <header class="profile-header">
-    <img class="avatar" id="avatar" src="" alt="Profile photo">
-    <h1 class="name" id="profile-name">Saheen Feroz</h1>
-    <p class="tagline" id="profile-tagline"></p>
-    <nav class="site-nav" aria-label="Site">
-      <a class="site-nav-link" href="./">Map</a>
-      <a class="site-nav-link is-active" href="gallery.html" aria-current="page">Gallery</a>
-      <a class="site-nav-link" href="logs.html">Logs</a>
-    </nav>
-  </header>
-
-  <main>
-    <nav class="year-nav" id="year-nav" aria-label="Jump to year" hidden></nav>
-    <div class="photo-gallery" id="photo-gallery"></div>
-  </main>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
-    <button class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
-    <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">&#8249;</button>
-    <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">&#8250;</button>
-    <div class="lightbox-content">
-      <img class="lightbox-img" id="lightbox-img" src="" alt="">
-      <div class="lightbox-details">
-        <p class="lightbox-caption is-empty" id="lightbox-caption"></p>
-        <div class="lightbox-meta">
-          <a class="lightbox-location" id="lightbox-location" href="#" target="_blank" rel="noopener" title="Open in Google Maps">
-            <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            <span id="lightbox-location-text"></span>
-          </a>
-          <span class="lightbox-date" id="lightbox-date"></span>
-        </div>
+  <header class="site-header">
+    <div class="site-owner">
+      <img class="avatar" id="avatar" src="avatar.jpg" alt="Profile photo">
+      <div>
+        <h1 class="name" id="profile-name">Saheen Feroz</h1>
+        <p class="tagline" id="profile-tagline">Do not go gentle into that good night</p>
       </div>
     </div>
-  </div>
+  </header>
+
+  <!-- Outside the header, so it can stay on screen beside the years. -->
+  <nav class="site-nav" aria-label="Site">
+    <a href="./">Map</a>
+    <a href="gallery.html" aria-current="page">Gallery</a>
+    <a href="logs.html">Logs</a>
+  </nav>
+
+  <nav class="year-nav" id="year-nav" aria-label="Jump to year"></nav>
+
+  <main class="photo-gallery" id="photo-gallery"></main>
 
   <script src="swipe.js"></script>
-  <script src="script.js"></script>
+  <script src="viewer.js"></script>
+  <script src="gallery.js"></script>
 </body>
 </html>

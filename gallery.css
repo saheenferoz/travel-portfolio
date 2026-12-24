@@ -1,0 +1,252 @@
+/* Gallery page: whole, uncropped photos in rows, year by year. */
+
+html {
+  scrollbar-gutter: stable; /* no sideways jump when a photo opens */
+}
+
+.gallery-page {
+  --years-height: 52px;
+  --sticky-height: 52px;
+}
+
+.gallery-page .site-header {
+  padding: 44px var(--gutter) 30px;
+}
+
+.gallery-page .site-owner {
+  gap: 28px;
+}
+
+.gallery-page .avatar {
+  width: 120px;
+  height: 120px;
+}
+
+.gallery-page .name {
+  font-size: 44px;
+}
+
+/* Starts beside the name, then sticks on the same line as the years. */
+.gallery-page .site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  align-items: center;
+  width: max-content;
+  height: 52px;
+  margin: -123px var(--gutter) 71px auto;
+}
+
+.year-nav {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  gap: 20px;
+  height: var(--years-height);
+  padding: 4px var(--gutter);
+  background: #000;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.year-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.year-nav a {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: 44px;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.year-nav a:focus-visible {
+  outline-offset: -2px;
+}
+
+.year-nav a:hover,
+.year-nav a[aria-current] {
+  color: #fff;
+}
+
+.year-nav a[aria-current] {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 8px;
+}
+
+.photo-gallery {
+  min-height: 60vh;
+  padding: 0 var(--gutter) 80px;
+}
+
+.year-heading {
+  margin: 0;
+  padding: 30px 0 16px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.2;
+  scroll-margin-top: calc(var(--sticky-height) - 12px);
+}
+
+.year-heading:focus {
+  outline: none;
+}
+
+/* Every photo's width follows its shape, so a row lines up without cropping. */
+.photo-row {
+  --gap: 10px;
+  display: flex;
+  gap: var(--gap);
+  margin-bottom: var(--gap);
+}
+
+.photo {
+  position: relative;
+  flex: var(--ratio) 1 0;
+  min-width: 0;
+  aspect-ratio: var(--ratio);
+  background: rgba(var(--glow), 0.16);
+  color: #fff;
+  scroll-margin: calc(var(--sticky-height) + 12px) 0 12px;
+  transition: box-shadow 0.4s, transform 0.4s;
+}
+
+/* Fills out a last row that is too short, so its photos stay a normal size. */
+.photo-row-rest {
+  flex: var(--ratio) 1 0;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.photo.is-loaded img {
+  opacity: 1;
+}
+
+.photo-text {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 44px 16px 14px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  font-size: 15px;
+  line-height: 1.35;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.photo-text span {
+  display: block;
+  color: #dcdcdc;
+}
+
+.photo:focus-visible .photo-text {
+  opacity: 1;
+}
+
+.photo:focus-visible {
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  .photo:hover {
+    z-index: 2;
+    transform: scale(1.015);
+    box-shadow: 0 0 90px -8px rgb(var(--glow));
+  }
+
+  .photo:hover .photo-text {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) and (min-width: 761px) {
+  .photo-text {
+    opacity: 1;
+  }
+}
+
+/* The page links and years no longer fit on one line. */
+@media (max-width: 860px) {
+  .gallery-page {
+    --years-height: 48px;
+    --sticky-height: 94px;
+  }
+
+  .gallery-page .site-header {
+    padding-bottom: 18px;
+  }
+
+  .gallery-page .site-nav {
+    width: auto;
+    height: 46px;
+    margin: 0;
+    padding: 0 var(--gutter);
+    background: #000;
+  }
+
+  .year-nav {
+    top: 46px;
+    padding-top: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .gallery-page .site-header {
+    padding-top: 32px;
+  }
+
+  .gallery-page .site-owner {
+    gap: 18px;
+  }
+
+  .gallery-page .avatar {
+    width: 84px;
+    height: 84px;
+  }
+
+  .gallery-page .name {
+    font-size: 30px;
+  }
+
+  .gallery-page .tagline {
+    font-size: 16px;
+  }
+
+  .photo-gallery {
+    padding: 0 12px 60px;
+  }
+
+  .year-heading {
+    padding: 24px 8px 12px;
+    font-size: 24px;
+  }
+
+  .photo-row {
+    --gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo,
+  .photo img {
+    transition: none;
+  }
+
+  .photo:hover {
+    transform: none;
+  }
+}
