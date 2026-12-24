@@ -169,6 +169,9 @@
     closeBtn.addEventListener("click", close);
     prevBtn.addEventListener("click", function () { navigate(-1); });
     nextBtn.addEventListener("click", function () { navigate(1); });
+    addSwipe(lightbox, function (direction) {
+      if (active.length > 1) navigate(direction);
+    });
     lightbox.addEventListener("click", function (e) {
       if (e.target === lightbox) close();
     });

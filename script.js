@@ -221,7 +221,56 @@
     });
   }
 
+  /* ---- Photo links ----
+     An open photo is in the URL as #photo=<filename without extension>, so it
+     can be shared, and it has its own history entry, so Back closes it. */
+
+  function photoId(photo) {
+    return photo.src.replace(/^.*\//, "").replace(/\.[^.]+$/, "");
+  }
+
+  function photoHash(index) {
+    return "#photo=" + encodeURIComponent(photoId(photos[index]));
+  }
+
+  /** Index of the photo named in the URL, or -1. */
+  function indexFromUrl() {
+    var match = /^#photo=(.+)$/.exec(window.location.hash);
+    if (!match) return -1;
+    var id;
+    try {
+      id = decodeURIComponent(match[1]);
+    } catch (err) {
+      return -1;
+    }
+    return photos.findIndex(function (photo) {
+      return photoId(photo) === id;
+    });
+  }
+
+  function isLightboxOpen() {
+    return lightbox.classList.contains("active");
+  }
+
+  /** Makes the viewer match the URL: on load, Back/Forward and edited links. */
+  function syncLightboxToUrl() {
+    var index = indexFromUrl();
+    if (index === -1) {
+      if (isLightboxOpen()) hideLightbox();
+    } else if (!isLightboxOpen()) {
+      showLightbox(index);
+    } else if (index !== currentIndex) {
+      currentIndex = index;
+      updateLightboxContent();
+    }
+  }
+
   function openLightbox(index) {
+    history.pushState({ openedFromGrid: true }, "", photoHash(index));
+    showLightbox(index);
+  }
+
+  function showLightbox(index) {
     currentIndex = index;
     updateLightboxContent();
     lightbox.classList.add("active");
@@ -231,16 +280,36 @@
   }
 
   function closeLightbox() {
+    if (!isLightboxOpen()) return;
+    var openedFromGrid = history.state && history.state.openedFromGrid;
+    hideLightbox();
+    if (openedFromGrid) {
+      history.back();
+    } else {
+      // Arrived on a photo link: stay on the gallery instead of leaving it.
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+    }
+  }
+
+  function hideLightbox() {
     lightbox.classList.remove("active");
     document.body.classList.remove("lightbox-open");
     setBackgroundInert(false);
     const items = gallery.querySelectorAll(".grid-item");
-    if (items[currentIndex]) items[currentIndex].focus();
+    var item = items[currentIndex];
+    if (!item) return;
+    item.focus({ preventScroll: true });
+    // Next frame, so the browser's own scroll restoration on Back runs first.
+    requestAnimationFrame(function () {
+      item.scrollIntoView({ block: "nearest", behavior: "instant" });
+    });
   }
 
   function navigate(direction) {
     currentIndex =
       (currentIndex + direction + photos.length) % photos.length;
+    // Replace, so Back closes the viewer rather than stepping through photos.
+    history.replaceState(history.state, "", photoHash(currentIndex));
     updateLightboxContent();
   }
 
@@ -293,13 +362,17 @@
   closeBtn.addEventListener("click", closeLightbox);
   prevBtn.addEventListener("click", function () { navigate(-1); });
   nextBtn.addEventListener("click", function () { navigate(1); });
+  addSwipe(lightbox, navigate);
+  window.addEventListener("popstate", syncLightboxToUrl);
 
   lightbox.addEventListener("click", function (e) {
     if (e.target === lightbox) closeLightbox();
   });
 
   document.addEventListener("keydown", function (e) {
-    if (!lightbox.classList.contains("active")) return;
+    if (!isLightboxOpen()) return;
+    // Alt/Cmd + arrow is the browser's own Back and Forward.
+    if (e.altKey || e.metaKey || e.ctrlKey) return;
     if (e.key === "Escape") closeLightbox();
     if (e.key === "ArrowLeft") navigate(-1);
     if (e.key === "ArrowRight") navigate(1);
@@ -315,6 +388,7 @@
       renderProfile(data.profile);
       photos = data.photos;
       renderGrid(photos);
+      syncLightboxToUrl();
     })
     .catch(function (err) {
       console.error("Failed to load photos.json:", err);

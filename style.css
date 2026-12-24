@@ -390,11 +390,7 @@ main {
 @media (max-width: 599px) {
   :root {
     --page-gutter: 18px;
-    --grid-gap: 14px;
-  }
-
-  .photo-grid {
-    --cols: 1;
+    --grid-gap: 8px;
   }
 
   .profile-header {
