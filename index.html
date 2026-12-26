@@ -38,7 +38,7 @@
     <div class="map" id="map" role="group" aria-label="Map of the places visited"></div>
     <div class="map-shade"></div>
     <div class="map-countries" id="map-countries" role="group" aria-label="Zoom to a country"></div>
-    <div class="map-legend">
+    <div class="map-legend" id="map-legend">
       <span><i></i>Photos</span>
       <span><i class="is-log"></i>In the logs</span>
       <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Geocoding © OpenStreetMap contributors</a>
@@ -46,6 +46,16 @@
   </main>
 
   <footer class="map-years" id="map-years" role="group" aria-label="Years shown"></footer>
+
+  <!-- On phones, map.js moves the countries, years and legend in here. -->
+  <section class="map-sheet" id="map-sheet" aria-label="Countries and years" hidden>
+    <button class="sheet-handle" id="sheet-handle" type="button" aria-expanded="false" aria-label="Show all countries and years"></button>
+    <div class="sheet-heading">
+      <h2 id="sheet-title"></h2>
+      <p id="sheet-count"></p>
+    </div>
+    <div class="sheet-lists" id="sheet-lists"></div>
+  </section>
 
   <script src="vendor/d3.v7.min.js"></script>
   <script src="vendor/topojson-client.min.js"></script>

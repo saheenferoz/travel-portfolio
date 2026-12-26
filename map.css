@@ -630,54 +630,207 @@
   color: #fff;
 }
 
-/* ---- Phones: the page scrolls, and the panel comes up from the bottom ---- */
+/* ---- Phones: the map fills the screen under a pull-up sheet ---- */
+
+.map-sheet {
+  display: none;
+}
 
 @media (max-width: 760px) {
   .map-page {
-    --map-height: min(44vh, 340px);
-    height: auto;
     min-height: 0;
-  }
-
-  .map-stage {
-    display: flex;
-    flex-direction: column;
-    flex: none;
-    overflow: visible;
-  }
-
-  .map {
-    position: relative;
-    inset: auto;
-    height: var(--map-height);
     overflow: hidden;
+    overscroll-behavior: none;
   }
 
   .map-shade {
     display: none;
   }
 
-  .map-legend {
+  .map-sheet:not([hidden]) {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100dvh - 76px);
+    border-radius: 20px 20px 0 0;
+    background: #141414;
+    box-shadow: 0 -8px 40px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.25s, translate 0.4s cubic-bezier(0.22, 0.7, 0.25, 1), visibility 0.4s;
+  }
+
+  /* An open place takes the sheet's spot. */
+  .place-open .map-sheet {
+    translate: 0 110%;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* Lies over the heading, so all of it can be tapped or dragged. */
+  .sheet-handle {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 64px;
+    padding: 0;
+    border: 0;
+    border-radius: 20px 20px 0 0;
+    background: none;
+    touch-action: none;
+  }
+
+  .sheet-handle::before {
+    content: "";
+    position: absolute;
+    top: 9px;
+    left: 50%;
+    width: 38px;
+    height: 5px;
+    margin-left: -19px;
+    border-radius: 3px;
+    background: #5a5a5a;
+  }
+
+  .sheet-heading {
+    display: flex;
+    flex-shrink: 0;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 25px var(--gutter) 12px;
+  }
+
+  .sheet-heading h2,
+  .sheet-heading p {
+    margin: 0;
+  }
+
+  .sheet-heading h2 {
+    font-size: 23px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+
+  .sheet-heading p {
+    font-size: 15px;
+    text-align: right;
+    color: var(--text-soft);
+  }
+
+  .sheet-lists {
+    min-height: 0;
+    padding-bottom: 10px;
+    overflow: hidden;
+    touch-action: pan-x;
+  }
+
+  .map-countries,
+  .map-years {
     position: static;
+    display: flex;
+    flex-flow: row nowrap;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 0;
+    padding: 0 var(--gutter) 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    touch-action: pan-x;
+  }
+
+  .map-countries::-webkit-scrollbar,
+  .map-years::-webkit-scrollbar {
+    display: none;
+  }
+
+  .map-countries button,
+  .map-years button {
+    flex-shrink: 0;
+    min-height: 44px;
+    padding: 0 15px;
+    border-radius: 22px;
+    background: #262626;
+    font-size: 16px;
+    font-weight: 400;
+    white-space: nowrap;
+    color: #e4e4e4;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .map-countries button:hover,
+  .map-years button:hover {
+    box-shadow: none;
+    color: #e4e4e4;
+  }
+
+  .map-countries button[aria-pressed="true"],
+  .map-years button.is-on {
+    background: #fff;
+    font-weight: 600;
+    color: #000;
+  }
+
+  .map-countries span {
+    font-size: 14px;
+    color: #a8a8a8;
+  }
+
+  .map-countries span:empty {
+    display: none;
+  }
+
+  .map-countries [aria-pressed="true"] span {
+    color: #555;
+  }
+
+  .map-legend {
+    display: none;
+  }
+
+  .is-up .sheet-lists {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+  }
+
+  .is-up .map-countries,
+  .is-up .map-years {
+    touch-action: pan-y;
+  }
+
+  .is-up .map-countries {
+    flex-wrap: wrap;
+  }
+
+  .is-up .map-years {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px 6px;
+    padding-top: 16px;
+  }
+
+  .is-up .map-years button {
+    padding: 0;
+  }
+
+  .is-up .map-years button:first-child {
+    grid-column: span 2;
+  }
+
+  .is-up .map-legend {
+    position: static;
+    display: flex;
     flex-flow: row wrap;
     gap: 6px 20px;
-    padding: 12px var(--gutter) 0;
+    padding: 12px var(--gutter) 8px;
+    font-size: 14px;
   }
 
   .map-legend a {
     align-self: center;
-  }
-
-  .map-countries {
-    position: static;
-    order: 1;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 18px var(--gutter) 6px;
-  }
-
-  .map-countries button {
-    min-height: 44px;
   }
 
   .map-log-dots {
@@ -707,14 +860,32 @@
   }
 
   .panel {
-    position: fixed;
     inset: auto 0 0;
-    z-index: 20;
     width: auto;
-    max-height: calc(100dvh - 80px - var(--map-height));
+    max-height: calc(100% - min(30dvh, 230px));
     padding: 20px 20px 30px;
     border-radius: 16px 16px 0 0;
     transform: translateY(100%);
+  }
+}
+
+/* Phones held sideways: both rows share one line. */
+@media (max-width: 760px) and (max-height: 480px) {
+  .map-sheet:not(.is-up) .sheet-heading {
+    padding: 22px 0 0;
+  }
+
+  .map-sheet:not(.is-up) .sheet-heading > * {
+    display: none;
+  }
+
+  .map-sheet:not(.is-up) .sheet-handle {
+    height: 22px;
+  }
+
+  .map-sheet:not(.is-up) .sheet-lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
   }
 }
 
@@ -724,7 +895,8 @@
   .panel.is-open,
   .map,
   .map-ring::after,
-  .map-log-dots {
+  .map-log-dots,
+  .map-sheet:not([hidden]) {
     transition: none;
   }
 }

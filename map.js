@@ -1,9 +1,9 @@
 /* Map page: one continuous map of every place photographed or logged.
-   Countries zoom in on the same map, and a place opens in a side panel. */
+   Countries zoom in on the same map, and a place opens in a side panel.
+   On phones the map fills the screen, with the controls in a pull-up sheet. */
 (function () {
   "use strict";
 
-  const PHONE = 760; // same width as the media query in map.css
   const NEAR = 2.2; // zoomed in this far, dots open into photos
   const MAX_ZOOM = 42;
   const LOG_BANDS = 16;
@@ -18,6 +18,10 @@
   const stage = document.getElementById("map-stage");
   const countryList = document.getElementById("map-countries");
   const yearBar = document.getElementById("map-years");
+  const legend = document.getElementById("map-legend");
+  const sheet = document.getElementById("map-sheet");
+  const sheetHandle = document.getElementById("sheet-handle");
+  const phoneQuery = matchMedia("(max-width: 760px)"); // same as in map.css
 
   // Filled in once from the site's JSON files.
   let places = []; // {name, country, x, y, photos, tint, pin}, one per photographed location
@@ -41,6 +45,7 @@
   // The map itself.
   let width = 0;
   let height = 0;
+  let covered = 0; // height of the map's lower part that the phone sheet hides
   let homeScale = 1;
   let home = d3.zoomIdentity;
   let transform = d3.zoomIdentity;
@@ -49,7 +54,7 @@
   let focusAfterPanel = null;
   let canvas, svg, layer, zoom, logBands, logTree, countryPaths, card, ring, panel;
 
-  const isPhone = () => width < PHONE;
+  const isPhone = () => phoneQuery.matches;
   const isNear = (t) => t.k > homeScale * NEAR;
   const isYearShown = (year) => !chosenYears.length || chosenYears.includes(year);
   const yearOf = (photo) => photo.date.slice(0, 4);
@@ -162,13 +167,17 @@
 
     zoom = d3.zoom()
       .on("start", () => showCard(null))
-      .on("zoom", (e) => applyTransform(e.transform))
+      .on("zoom", (e) => {
+        applyTransform(e.transform);
+        if (e.sourceEvent) raiseSheet(false);
+      })
       .on("end", () => layoutPins(transform));
     svg.call(zoom).on("dblclick.zoom", null).on("click", (e) => onTap(e, ""));
 
     document.addEventListener("keydown", (e) => {
       if (e.key !== "Escape") return;
       if (openPlace) closePanel();
+      else if (sheetIsUp()) raiseSheet(false);
       else if (openCountry) goTo("");
     });
 
@@ -185,17 +194,21 @@
     width = el.clientWidth;
     height = el.clientHeight;
     if (!width || !height) return;
+    if (!isPhone()) covered = 0;
+    else if (!sheetIsUp()) covered = sheet.offsetHeight;
     // A phone leaves out the empty Pacific, so the countries are larger.
     const [x0, x1] = isPhone() ? [190, 1330] : [0, W];
     homeScale = isPhone() ? width / (x1 - x0) : Math.min(width / W, height / H);
     home = d3.zoomIdentity
-      .translate((width - (x0 + x1) * homeScale) / 2, (height - H * homeScale) / 2)
+      .translate((width - (x0 + x1) * homeScale) / 2, (height - covered - H * homeScale) / 2)
       .scale(homeScale);
+    const [marginX, marginY] = isPhone() ? [0, 1200] : [-200, 260];
     zoom.extent([[0, 0], [width, height]])
       .scaleExtent([homeScale, homeScale * MAX_ZOOM])
-      .translateExtent([[isPhone() ? 0 : -200, -260], [W + 200, H + 260]]);
+      .translateExtent([[marginX, -marginY], [W + 200, H + marginY]]);
     transformBeforePanel = null;
     svg.interrupt().call(zoom.transform, openCountry ? frameCountry(openCountry) : home);
+    if (openPlace && isPhone()) svg.call(zoom.transform, transformWithPanel = abovePanel(openPlace));
   }
 
   function applyTransform(t) {
@@ -226,7 +239,7 @@
     const [y0, y1] = d3.extent(visited, (p) => p.y);
     const [left, right, top] = isPhone() ? [30, 30, 34] : [230, 110, 60];
     const w = Math.max(80, width - left - right);
-    const h = Math.max(80, height - top * 2);
+    const h = Math.max(80, height - covered - top * 2);
 
     const whole = Math.min(w / (bx1 - bx0), h / (by1 - by0));
     const share = Math.max((x1 - x0) / (bx1 - bx0), (y1 - y0) / (by1 - by0));
@@ -238,8 +251,17 @@
     return d3.zoomIdentity.translate(left + w / 2 - cx * k, top + h / 2 - cy * k).scale(k);
   }
 
+  /** On a phone, centres an open place in the part of the map above its panel. */
+  function abovePanel(place) {
+    const { k } = transform;
+    return d3.zoomIdentity
+      .translate(width / 2 - place.x * k, (height - panel.offsetHeight) / 2 - place.y * k)
+      .scale(k);
+  }
+
   function goTo(name) {
     finishIntro();
+    raiseSheet(false);
     showCard(null);
     closePanel({ stay: true });
     openCountry = name;
@@ -421,6 +443,7 @@
       button.setAttribute("aria-pressed", country === openCountry);
       button.lastChild.textContent = count || "";
     });
+    renderSheet();
   }
 
   function renderYears() {
@@ -438,6 +461,7 @@
       button.classList.toggle("is-on", introTimers ? !!year && year === introYear : pressed);
       button.classList.toggle("is-past", !!introTimers && !!year && year < introYear);
     });
+    renderSheet();
   }
 
   function toggleYear(year) {
@@ -452,6 +476,101 @@
     if (!openPlace) return;
     if ((openPlace.photos && shownPhotos(openPlace).length) || logGroups.has(openPlace.name)) renderPanel();
     else closePanel();
+  }
+
+  /* ---- Phone sheet: a strip of countries and years that pulls up to show all ---- */
+
+  /** A phone keeps the controls in the sheet; wider screens, around the map. */
+  function placeControls() {
+    raiseSheet(false);
+    sheet.hidden = !isPhone();
+    if (isPhone()) document.getElementById("sheet-lists").append(countryList, yearBar, legend);
+    else {
+      stage.querySelector(".map-shade").after(countryList, legend);
+      stage.after(yearBar);
+    }
+  }
+
+  function renderSheet() {
+    if (!isPhone()) return;
+    const inView = places.filter((p) => !openCountry || p.country === openCountry);
+    const photos = d3.sum(inView, (p) => shownPhotos(p).length);
+    const { entries } = countries.find((c) => c.name === openCountry) || {};
+    const visited = new Set(inView.filter((p) => shownPhotos(p).length).map((p) => p.country)).size;
+    const count = photos ? plural(photos, "photo", "photos") : "No photos";
+    document.getElementById("sheet-title").textContent = openCountry || "World";
+    document.getElementById("sheet-count").textContent = introYear ||
+      (!openCountry ? `${count} in ${plural(visited, "country", "countries")}`
+        : entries ? `${count}, ${plural(entries, "log entry", "log entries")}` : count);
+    if (!sheetIsUp()) [countryList, yearBar].forEach(showChosen);
+  }
+
+  /** Scrolls a row of buttons so the one in use is on screen. */
+  function showChosen(row) {
+    const chosen = row.querySelector(".is-on") || (introTimers ? null : row.querySelector('[aria-pressed="true"]'));
+    if (!chosen) return;
+    const left = chosen.offsetLeft - row.offsetLeft;
+    const hidden = left < row.scrollLeft || left + chosen.offsetWidth > row.scrollLeft + row.clientWidth;
+    if (hidden) row.scrollTo({ left: left - 70, behavior: reducedMotion() ? "instant" : "smooth" });
+  }
+
+  const sheetIsUp = () => sheet.classList.contains("is-up");
+
+  function raiseSheet(up) {
+    if (up === sheetIsUp()) return;
+    const before = sheet.offsetHeight;
+    sheet.classList.toggle("is-up", up);
+    sheetHandle.setAttribute("aria-expanded", up);
+    sheetHandle.setAttribute("aria-label", up ? "Show less" : "Show all countries and years");
+    if (up) finishIntro();
+    else [countryList, yearBar].forEach(showChosen);
+    const grown = sheet.offsetHeight - before;
+    if (!before || reducedMotion()) return;
+    sheet.animate([
+      { transform: `translateY(${Math.max(0, grown)}px)`, paddingBottom: `${Math.max(0, -grown)}px` },
+      { transform: "none", paddingBottom: "0px" },
+    ], { duration: 380, easing: "cubic-bezier(.22,.7,.25,1)" });
+  }
+
+  /** Tap the handle, or drag: up from anywhere on the strip, down from the top. */
+  function setUpSheet() {
+    let start = null;
+    let dragged = false;
+    sheet.addEventListener("pointerdown", (e) => {
+      dragged = false;
+      start = !sheetIsUp() || e.target === sheetHandle ? { x: e.clientX, y: e.clientY } : null;
+    });
+    sheet.addEventListener("pointermove", (e) => {
+      if (!start) return;
+      const dy = e.clientY - start.y;
+      if (!dragged) {
+        if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(e.clientX - start.x)) return;
+        dragged = true;
+        sheet.setPointerCapture(e.pointerId);
+      }
+      const offset = sheetIsUp() ? Math.max(0, dy) : Math.max(-30, Math.min(0, dy / 2));
+      sheet.style.transform = `translateY(${offset}px)`;
+    });
+    const end = (e) => {
+      if (!start) return;
+      const dy = e.clientY - start.y;
+      start = null;
+      sheet.style.transform = "";
+      if (e.type === "pointerup" && dragged && Math.abs(dy) > 30) raiseSheet(dy < 0);
+    };
+    sheet.addEventListener("pointerup", end);
+    sheet.addEventListener("pointercancel", end);
+    // The end of a drag is not a tap on whatever was under the finger.
+    sheet.addEventListener("click", (e) => {
+      if (dragged) e.stopPropagation();
+      dragged = false;
+    }, true);
+    sheetHandle.addEventListener("click", () => raiseSheet(!sheetIsUp()));
+    phoneQuery.addEventListener("change", () => {
+      placeControls();
+      renderSheet();
+    });
+    placeControls();
   }
 
   /* ---- Pointing and tapping ---- */
@@ -515,6 +634,7 @@
   /** A tap opens the nearest place within reach, else closes the panel, else
       goes to the country. */
   function onTap(e, country) {
+    if (sheetIsUp()) return raiseSheet(false);
     const [x, y] = d3.pointer(e, el);
     if (isNear(transform)) {
       let reach = matchMedia("(pointer: coarse)").matches ? 24 : 14;
@@ -563,12 +683,15 @@
 
     // Slide the map along if the panel would cover the place.
     const phone = isPhone();
-    const room = phone ? width : width - 480;
+    const room = width - 480;
     const offSide = !phone && (x > room - 50 || x < 60);
     const offEnd = y < 50 || y > height - 40;
     transformWithPanel = transform;
-    if (offSide || offEnd) {
-      const toX = phone ? width / 2 : x < 60 ? 330 : x > room - 50 ? room - 90 : x;
+    if (phone) {
+      transformWithPanel = abovePanel(place);
+      moveTo(transformWithPanel, 550);
+    } else if (offSide || offEnd) {
+      const toX = x < 60 ? 330 : x > room - 50 ? room - 90 : x;
       const toY = offEnd ? height / 2 : y;
       transformWithPanel = d3.zoomIdentity
         .translate(toX - place.x * transform.k, toY - place.y * transform.k)
@@ -582,8 +705,8 @@
     panel.inert = false;
     panel.classList.add("is-open");
     panel.querySelector(".panel-close").focus({ preventScroll: true });
-    if (phone) window.scrollTo({ top: 0, behavior: reducedMotion() ? "instant" : "smooth" });
-    else if (pinSize && !wasOpen && !reducedMotion()) flyPhoto(x + dx, y + dy, pinSize);
+    document.body.classList.add("place-open");
+    if (!phone && pinSize && !wasOpen && !reducedMotion()) flyPhoto(x + dx, y + dy, pinSize);
   }
 
   function closePanel({ stay = false } = {}) {
@@ -597,6 +720,7 @@
     panel.inert = true;
     ring.className = "map-ring";
     stage.classList.remove("is-slid");
+    document.body.classList.remove("place-open");
     if (stay) return;
     // Slide back, unless the map has been moved since.
     if (untouched && transformBeforePanel && transformBeforePanel !== t) moveTo(transformBeforePanel, 550);
@@ -785,8 +909,10 @@
     Photos.renderOwner(data.profile);
     document.title = data.profile.name + " — Travel";
     readData(world, states, data, locations, logs.entries || [], info);
-    build();
+    setUpSheet();
     renderCountries();
+    renderYears();
+    build();
     if (reducedMotion()) showEverything();
     else startIntro();
   }).catch((err) => {
